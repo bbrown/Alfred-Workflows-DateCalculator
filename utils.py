@@ -8,7 +8,6 @@ from dateutil.rrule import rrule, YEARLY
 
 
 # package for general utility stuff
-from parsedatetime import parsedatetime
 
 
 def get_anniversary(date_object):
@@ -51,6 +50,7 @@ def natural_parser(date_time, settings):
 
     # remove the quotes and attempt to translate it
     date_time_to_parse = date_time[1:-1]
+    from parsedatetime import parsedatetime  # loaded here, as only quoted phrases need it and it's slow to import
     cal = parsedatetime.Calendar()
     now = datetime.now()  # the clock the rest of the workflow reads, rather than parsedatetime's own
     date_time_parsed, error_code = cal.parseDT(date_time_to_parse, sourceTime=now)
